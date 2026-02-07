@@ -31,6 +31,7 @@ npm init -y
 
 2️⃣ Instalar WebdriverIO y CLI
 npm install --save-dev webdriverio @wdio/cli
+npm install node-fetch@2
 
 ⚙️ Configuración de WebdriverIO
 
@@ -41,19 +42,19 @@ npx wdio config
 
 Durante el wizard, responde exactamente lo siguiente:
 
-✔ A project named "demoherramientasautov3"correct? Yes
-✔ What type of testing would you like to do? E2E Testing - of Web or Mobile Applications
-✔ Where is your automation backend located? On my local machine
-✔ Which environment you would like to automate? Web - web applications in the browser
-✔ With which browser should we start? Chrome
-✔ Which framework do you want to use? Mocha (https://mochajs.org/)
-✔ Do you want to use Typescript to write tests? No
-✔ Do you want WebdriverIO to autogenerate some test files? No
-✔ Which reporter do you want to use? spec
-✔ Do you want to add a plugin to your test setup?
-✔ Would you like to include Visual Testing to your setup? For more information see https://webdriver.io/docs/visual-testing! No
-✔ Do you want to add a service to your test setup?
-? Do you want me to run `npm install` (Y/n) y
+    ✔ A project named "demoherramientasautov3"correct? Yes
+    ✔ What type of testing would you like to do? E2E Testing - of Web or Mobile Applications
+    ✔ Where is your automation backend located? On my local machine
+    ✔ Which environment you would like to automate? Web - web applications in the browser
+    ✔ With which browser should we start? Chrome
+    ✔ Which framework do you want to use? Mocha (https://mochajs.org/)
+    ✔ Do you want to use Typescript to write tests? No
+    ✔ Do you want WebdriverIO to autogenerate some test files? No
+    ✔ Which reporter do you want to use? spec
+    ✔ Do you want to add a plugin to your test setup?
+    ✔ Would you like to include Visual Testing to your setup? For more information see https://webdriver.io/docs/visual-testing! No
+    ✔ Do you want to add a service to your test setup?
+    ? Do you want me to run `npm install` (Y/n) y
 
 Esto generará el archivo principal de configuración:
 
@@ -66,4 +67,14 @@ specs: ['./test/specs/**/*.js'],
 
 ▶️ Ejecución de las pruebas
 
-npx wdio run wdio.conf.js
+ Casos UI
+
+    npx wdio run wdio.conf.js --spec test/specs/ui/*.js
+
+ Casos API
+
+    npx wdio run wdio.conf.js --spec test/specs/api/*.js
+
+ Todos Los Casos 
+
+    npx wdio run wdio.conf.js
